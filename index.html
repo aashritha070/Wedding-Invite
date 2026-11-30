@@ -3,813 +3,222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Wedding</title>
+<title>Aashritha &amp; Harish · The Wedding</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --ink:#f7ead2;
-    --ink-2:#d8a84e;
+    --bg:#f7ead2;
     --card:#fff8e9;
-    --card-2:#ead19b;
-    --rose:#7b1725;
-    --rose-dim:#c9827e;
-    --gold:#b8892f;
-    --cream:#321a13;
+    --ink:#1c1714;
+    --text:#3a2e26;
     --muted:#765f4e;
+    --red:#8e1f2d;
+    --gold:#c79a3b;
     --hair:rgba(91,52,26,0.18);
-    --temple-red:#8e1f2d;
-    --temple-gold:#c79a3b;
-    --deep:#4a2118;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth; overflow-x:clip; width:100%; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
-  body{
-    background:var(--ink);
-    color:var(--cream);
-    font-family:'Inter',sans-serif;
-    overflow-x:clip;
-    width:100%;
-  }
-  ::selection{background:var(--temple-red); color:var(--ink);}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; overflow-x:hidden;}
+  body.locked{overflow:hidden;}
+  h1,h2,h3{font-family:'Fraunces',serif; color:var(--ink);}
+
   .eyebrow{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:0.75rem;
-    letter-spacing:0.22em;
-    text-transform:uppercase;
-    color:var(--temple-red);
-    font-weight:600;
+    font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--red); font-weight:600; display:block; margin-bottom:.8rem;
   }
-  h1,h2,h3{font-family:'Fraunces',serif;}
-  .view{display:none;}
-  .view.active{display:block;}
 
-  /* ---------- INTRO SPLASH OVERLAY ---------- */
-  .intro-overlay{
-    position:fixed; inset:0; z-index:9999;
-    background:
-      radial-gradient(circle at 50% 30%, rgba(199,154,59,0.15), transparent 50%),
-      var(--ink);
+  /* ---------- OPENING SCREEN ---------- */
+  .intro{
+    position:fixed; inset:0; z-index:50; background:var(--bg);
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    padding:2rem; text-align:center;
-    transition:transform 0.7s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.7s ease;
+    gap:1.2rem; padding:2rem; text-align:center;
+    transition:transform .8s cubic-bezier(.77,0,.175,1), opacity .8s ease;
   }
-  .intro-overlay.hidden{
-    transform:translateY(-100%);
-    opacity:0;
-    pointer-events:none;
+  .intro.hidden{transform:translateY(-100%); opacity:0; pointer-events:none;}
+  .intro h2{font-size:clamp(2.2rem,6vw,3rem); font-weight:900; color:var(--red); line-height:1.1;}
+  .intro-sub{font-family:'Fraunces',serif; font-style:italic; font-size:1.15rem; color:var(--ink);}
+  .intro-img{
+    width:min(100%,380px); height:300px; border-radius:140px 140px 12px 12px; overflow:hidden;
+    border:5px solid var(--gold); box-shadow:0 16px 35px rgba(74,33,24,.25);
   }
-  .intro-content{
-    max-width:440px; width:100%; display:flex; flex-direction:column; align-items:center; gap:1.2rem;
-  }
-  .intro-badge{font-family:'IBM Plex Mono',monospace; font-size:0.75rem; letter-spacing:0.25em; color:var(--temple-gold); text-transform:uppercase;}
-  .intro-content h2{font-size:clamp(2.2rem, 5vw, 3rem); font-weight:900; color:var(--temple-red); line-height:1.1;}
-  .intro-sub {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: 1.2rem;
-    color: var(--cream);
-    letter-spacing: 0;
-}
-  .intro-image-wrap{
-    width:100%; height:320px; border-radius:140px 140px 12px 12px; overflow:hidden;
-    border:6px solid var(--gold); box-shadow:0 16px 35px rgba(74,33,24,0.25);
-    background:var(--card); position:relative;
-  }
-  .intro-image-wrap img{
-    width:100%; height:100%; object-fit:cover; display:block;
-  }
-  .intro-prompt{
-    font-family:'IBM Plex Mono',monospace; font-size:0.8rem; letter-spacing:0.15em;
-    color:var(--muted); text-transform:uppercase; margin-top:0.5rem;
-    animation:pulse-slide 2s ease-in-out infinite;
-  }
-  @keyframes pulse-slide{
-    0%, 100%{transform:translateY(0); opacity:0.7;}
-    50%{transform:translateY(-6px); opacity:1;}
-  }
+  .intro-img img{width:100%; height:100%; object-fit:cover; display:block;}
 
-  /* ---------- NAV ---------- */
-  nav{
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:1.1rem clamp(1.2rem,4vw,3rem);
-    background:linear-gradient(to bottom, rgba(247,234,210,0.95), rgba(247,234,210,0.6), transparent);
-    backdrop-filter:blur(4px);
-    gap:0.6rem;
-  }
-  .nav-left{display:flex; align-items:center; gap:1rem; min-width:0;}
-  .back-btn{
-    display:flex; align-items:center; justify-content:center;
-    width:2.2rem; height:2.2rem; border-radius:50%; flex-shrink:0;
-    background:rgba(120,120,130,0.28); border:1px solid rgba(36,28,23,0.15);
-    color:var(--cream); cursor:pointer; font-size:1rem;
-    opacity:0; pointer-events:none; transform:translateX(-6px); transition:all 0.25s ease;
-  }
-  .back-btn.visible{opacity:1; pointer-events:auto; transform:translateX(0);}
-  .back-btn:hover{border-color:var(--gold);}
-  .nav-right{display:flex; align-items:center; gap:0.6rem; flex-shrink:0;}
-  .icon-btn{
-    display:flex; align-items:center; justify-content:center;
-    width:2.3rem; height:2.3rem; border-radius:50%; flex-shrink:0;
-    background:#f8edd8 !important; border:1px solid #b88a3b !important;
-    color:#7f1d2d !important; cursor:pointer; font-size:1rem;
-    opacity:0; pointer-events:none; transition:all 0.3s ease;
-  }
-  .icon-btn.visible{opacity:1; pointer-events:auto;}
-  .icon-btn:hover{background:#8f1d2c !important; color:#f7e7c6 !important; border-color:#d0a653 !important;}
-
-  /* ---------- RING PROGRESS ---------- */
-  .ring-wrap{
-    position:fixed; bottom:1.6rem; right:1.6rem; z-index:95;
-    width:58px; height:58px;
-    opacity:0; pointer-events:none; transition:opacity 0.4s ease;
-  }
-  .ring-wrap.visible{opacity:1;}
-  .ring-wrap svg{transform:rotate(-90deg);}
-  .ring-track{fill:none; stroke:rgba(36,28,23,0.12); stroke-width:3;}
-  .ring-fill{fill:none; stroke:var(--gold); stroke-width:3; stroke-linecap:round;
-    stroke-dasharray:163; stroke-dashoffset:163; transition:stroke-dashoffset 0.15s linear;}
-  .ring-icon{
-    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:0.05rem; font-size:1.05rem; color:var(--cream);
-  }
-  .ring-icon small{font-family:'IBM Plex Mono',monospace; font-size:0.5rem; color:var(--ink); letter-spacing:0.05em;}
-
-  section{width:100%; position:relative;}
-
-  /* ---------- BUTTON STYLES ---------- */
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
-    font-family:'Inter',sans-serif; font-weight:700; font-size:.95rem;
-    padding:.85rem 1.6rem; border-radius:999px; cursor:pointer; text-decoration:none;
-    transition:all .2s ease; box-sizing:border-box;
+    font-family:'Inter',sans-serif; font-weight:700; font-size:.95rem; text-decoration:none;
+    padding:.85rem 1.7rem; border-radius:999px; cursor:pointer;
+    background:var(--red); color:#f7e7c6; border:1px solid var(--gold);
+    box-shadow:0 6px 18px rgba(80,20,20,.18); transition:transform .2s ease, background .2s ease;
+  }
+  .btn:hover{background:#a92838; transform:translateY(-2px);}
+
+  /* ---------- MUTE BUTTON ---------- */
+  .mute{
+    position:fixed; top:1rem; right:1rem; z-index:40;
+    width:2.4rem; height:2.4rem; border-radius:50%; cursor:pointer; font-size:1rem;
+    background:#f8edd8; border:1px solid var(--gold); color:var(--red);
   }
 
-  .btn-rose{
-    background:#8f1d2c !important; color:#f7e7c6 !important; border:1px solid #b88a3b !important;
-    box-shadow:0 6px 18px rgba(80,20,20,.18);
+  /* ---------- SECTIONS ---------- */
+  section{
+    min-height:100svh; padding:5rem clamp(1.4rem,6vw,4rem) 3rem;
+    display:flex; flex-direction:column; justify-content:center; position:relative;
   }
-  .btn-rose:hover{ background:#a92838 !important; border-color:#d0a653 !important; transform:translateY(-2px); }
+  .wrap{max-width:620px; width:100%; margin:0 auto;}
 
-  .btn-primary{ background:#8f1d2c !important; color:#f7e7c6 !important; border:1px solid #b88a3b !important; }
-  .btn-primary:hover{ background:#a92838 !important; }
-
-  .btn-ghost{ background:transparent !important; color:#7f1d2d !important; border:1px solid #b88a3b !important; }
-  .btn-ghost:hover{ background:#8f1d2c !important; color:#f7e7c6 !important; }
-
-  /* ---------- HERO SECTION (REDUCED HEIGHT & TIGHT PADDING) ---------- */
-  .hero-bg-section{
-    min-height:auto; 
-    position:relative; 
-    display:flex; 
-    flex-direction:column; 
-    justify-content:flex-start;
-    padding:4.8rem clamp(1.4rem,6vw,4rem) 1.2rem;
-    background-color: var(--ink);
-    background-image: 
-      linear-gradient(to bottom, rgba(247,234,210,0.75) 0%,rgba(247,234,210,0.65) 100%),
-      url("hero-selfie.png"); 
-    background-position: center right;
-    background-size: cover;
-    background-repeat: no-repeat;
-  }
-
-  .hero-brand{
-    text-align:center; font-family:'Fraunces',serif; font-weight:900; font-size:1.6rem;
-    letter-spacing:0.08em; margin-bottom:1rem; color:#1c1714;
-  }
-  .hero-brand span{ color:var(--temple-red); }
-
-  .hero-inner-content{ max-width:540px; position:relative; z-index:2; width:100%; }
-  .hero-inner-content .eyebrow{ margin-bottom:0.4rem; display:block; }
-  .hero-inner-content h1{
-    font-size:clamp(2.8rem,6vw,4.5rem); font-weight:900; line-height:0.95;
-    letter-spacing:-0.03em; margin-bottom:0.8rem; color:#1c1714;
-  }
-  .hero-inner-content h1 span.amp{ color:var(--temple-red); font-weight:400; font-style:italic; }
-  .hero-inner-content .tagline{
-    font-family:'Fraunces',serif; font-style:italic; font-size:clamp(1.1rem,2vw,1.35rem);
-    color:#1c1714; margin-bottom:0.9rem; line-height:1.3;
-  }
-  .hero-inner-content .bio{ font-size:0.98rem; line-height:1.55; color:#3a2e26; margin-bottom:1.2rem; }
-  .hero-inner-content .bio b{ color:var(--temple-red); font-weight:700; }
-
-  /* SCROLL PROMPT STYLING (HORIZONTALLY CENTERED) */
-  .scroll-prompt {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.3rem;
-    cursor: pointer;
-    margin: 1.5rem auto 0.5rem auto;
-    width: 100%;
-    text-align: center;
-    user-select: none;
-  }
-  .scroll-arrow {
-    font-size: 1.1rem;
-    color: var(--temple-gold);
-    line-height: 1;
-    display: inline-block;
-    animation: bounceDown 2s infinite ease-in-out;
-  }
-  .scroll-text {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--temple-red);
-    font-weight: 600;
-  }
-  @keyframes bounceDown {
-    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(6px); }
-    60% { transform: translateY(3px); }
-  }
-
-  /* ---------- EPISODE PICKER STRIP ---------- */
-  .picker-section{ padding:2rem clamp(1.4rem,6vw,4rem) 3.5rem; background:var(--ink); }
-  .picker-title{ font-family:'Fraunces',serif; font-size:clamp(1.6rem,3.5vw,2.2rem); font-weight:900; color:#1c1714; margin-bottom:1.4rem; }
-
-  .card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; position:relative; z-index:2;}
-  
-  .ep-card{
-    background: var(--temple-red); 
-    border: 1px solid var(--temple-gold); 
-    border-radius: 16px;
-    overflow: hidden; 
-    cursor: pointer; 
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    display: flex; 
-    flex-direction: row; 
-    align-items: center; 
-    gap: 1.2rem; 
-    padding: 1.4rem;
-    box-shadow: 0 8px 20px rgba(74,33,24,0.18);
-  }
-  .ep-card:hover{
-    transform: translateY(-5px); 
-    box-shadow: 0 14px 28px rgba(74,33,24,0.3);
-    background: #9e2332;
-  }
-  .ep-thumb{
-    width: 50px; 
-    height: 50px; 
-    border-radius: 12px; 
-    flex-shrink: 0;
-    background: rgba(247, 234, 210, 0.15); 
-    border: 1px solid rgba(199, 154, 59, 0.4);
-    display: flex; 
-    align-items: center; 
-    justify-content: center;
-    color: var(--ink); 
-    font-size: 1.3rem;
-  }
-  .ep-info{ display:flex; flex-direction:column; }
-  .ep-num{
-    font-family: 'IBM Plex Mono', monospace; 
-    font-size: 0.68rem; 
-    letter-spacing: 0.16em; 
-    text-transform: uppercase; 
-    color: var(--temple-gold); 
-    display: block; 
-    margin-bottom: 0.2rem;
-  }
-  .ep-title{
-    font-family: 'Fraunces', serif; 
-    color: var(--ink); 
-    font-size: 1.2rem; 
-    font-weight: 700; 
-    line-height: 1.2;
-  }
-
-  /* ---------- IN-EPISODE TAB BAR ---------- */
-  .ep-tabbar{ display:flex; gap:0.6rem; padding:5.5rem clamp(1.4rem,6vw,5rem) 0; flex-wrap:wrap; }
-  .ep-tab{
-    font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase;
-    padding:0.5rem 0.9rem; border-radius:100px; border:1px solid rgba(36,28,23,0.18);
-    color:var(--muted); cursor:pointer; transition:all 0.2s ease;
-  }
-  .ep-tab:hover{border-color:var(--gold); color:var(--cream);}
-  .ep-tab.active{background:var(--temple-red); border-color:var(--temple-red); color:var(--ink);}
-
-  .ep-body{padding:2.2rem clamp(1.4rem,6vw,5rem) 4rem;}
-
-  /* ---------- SECTION HEADERS ---------- */
-  .sec-head{max-width:760px; margin-bottom:2.5rem;}
-  .sec-head .eyebrow{margin-bottom:0.8rem; display:block;}
-  .sec-head h2{font-size:clamp(2rem,5vw,3.4rem); font-weight:800; line-height:1.05; margin-bottom:0.8rem;}
-  .sec-head h2 i{color:var(--temple-red); font-style:italic; font-weight:400;}
-  .sec-head p{color:var(--muted); font-size:1.05rem; line-height:1.6; max-width:56ch;}
-
-  /* ---------- EPISODE 1: TIMELINE ---------- */
-  .timeline{max-width:800px; position:relative; padding-left:2.6rem; margin-bottom:3.5rem;}
-  .timeline::before{
-    content:''; position:absolute; left:9px; top:8px; bottom:8px; width:2px;
-    background:linear-gradient(to bottom, var(--rose), var(--gold));
-  }
-  .beat{position:relative; padding-bottom:2.6rem;}
-  .beat:last-child{padding-bottom:0;}
-  .beat::before{
-    content:''; position:absolute; left:-2.6rem; top:0.3rem;
-    width:11px; height:11px; border-radius:50%; background:var(--ink);
-    border:2px solid var(--rose); z-index:2;
-  }
-  .beat h3{font-size:1.4rem; font-weight:700; margin-bottom:0.4rem;}
-  .beat p{color:var(--cream); font-size:0.98rem; line-height:1.6; max-width:52ch;}
-  .beat.final::before{background:var(--gold); border-color:var(--gold);}
-  .beat.final h3{color:var(--gold);}
-
-  /* ---------- EPISODE 2: EVENT CARDS ---------- */
-.events-container {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-  max-width: 680px;
-}
-
-.event-card {
-  background: var(--card);
-  border: 1px solid var(--hair);
-  border-radius: 16px;
-  padding: 1.4rem 1.6rem;
-  box-shadow: 0 4px 14px rgba(74, 33, 24, 0.05);
-}
-
-.event-card-label {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.6rem;
-  display: block;
-  font-weight: 600;
-}
-
-.event-flex-row {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.8rem;
-}
-
-.event-date-text {
-  font-family: 'Fraunces', serif;
-  font-size: clamp(1.05rem, 3.8vw, 1.25rem); /* Dynamically shrinks to prevent wrapping */
-  font-weight: 700;
-  color: var(--cream);
-  line-height: 1.2;
-  white-space: nowrap; /* Prevents 2027 from falling to a new line */
-}
-
-.event-date-text em {
-  color: var(--temple-red);
-  font-style: italic;
-  font-weight: 600;
-}
-
-.event-time-val {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--cream);
-}
-
-  /* ---------- EPISODE 3: EMBEDDED MAP + THANKS ---------- */
-  .map-card{ max-width:640px; border-radius:16px; overflow:hidden; border:1px solid var(--hair); background:var(--card); margin-bottom:2.2rem; }
-  .map-embed-wrap{
-    width:100%; height:260px; background:#e5e3df; position:relative;
-  }
-  .map-embed-wrap iframe{
-    width:100%; height:100%; border:0; display:block;
-  }
-  .map-info{padding:1.4rem 1.6rem; display:flex; justify-content:space-between; align-items:center; gap:1.2rem; flex-wrap:wrap;}
-  .map-addr{font-size:0.95rem; color:var(--muted); line-height:1.5; max-width:380px;}
-  .map-addr b{color:var(--cream); display:block; font-size:1.1rem; margin-bottom:0.3rem; font-family:'Fraunces',serif;}
-  .signoff{font-family:'Fraunces',serif; font-weight:700; font-size:1.3rem; color:var(--temple-red); margin-bottom:1rem;}
-
-  .ep-nav-next{
-    display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;
-    margin-top:3rem; padding-top:2rem; border-top:1px solid var(--hair);
-    max-width:800px; cursor:pointer;
-  }
-  .next-label{font-size:0.85rem; color:var(--muted);}
-  .next-label b{color:var(--cream); display:block; font-family:'Fraunces',serif; font-size:1.15rem; margin-top:0.2rem;}
-
-  @media (max-width:540px){
-  .card-grid{ grid-template-columns:1fr; }
-
-  .hero-bg-section{
+  /* 1. Hello */
+  .hello{
     background-image:
-      linear-gradient(to bottom, rgba(247,234,210,0.75) 0%, rgba(247,234,210,0.65) 100%),
-      url("hero-selfie.png") !important;
-    background-size: cover;
-    background-position: 35% center; /* shows both faces instead of just the far right */
-    min-height: 420px;               /* gives the photo room to show */
+      linear-gradient(to bottom, rgba(247,234,210,.78), rgba(247,234,210,.9)),
+      url("hero-selfie.png");
+    background-size:cover; background-position:35% center;
   }
+  .hello h1{font-size:clamp(3rem,11vw,4.8rem); font-weight:900; line-height:.95; letter-spacing:-.03em; margin-bottom:1rem;}
+  .hello h1 .amp{color:var(--red); font-weight:400; font-style:italic;}
+  .tagline{font-family:'Fraunces',serif; font-style:italic; font-size:1.25rem; color:var(--red); text-align:center; margin-top:1.8rem;}
+  .bio{font-size:1rem; line-height:1.6;}
+  .bio b{color:var(--red);}
 
-  /* only if you find an overlay pseudo-element */
-  .hero-bg-section::before,
-  .hero-bg-section::after{ background: transparent !important; }
-}
+  .scroll-cue{
+    position:absolute; bottom:1.6rem; left:50%; transform:translateX(-50%);
+    font-family:'IBM Plex Mono',monospace; font-size:.7rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--red); text-decoration:none; text-align:center; animation:bob 2s ease-in-out infinite;
+  }
+  .scroll-cue span{display:block; color:var(--gold); font-size:1.1rem;}
+  @keyframes bob{0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,6px);}}
+
+  /* 2. Details */
+  .details h2, .place h2{font-size:clamp(2rem,6vw,2.8rem); font-weight:900; margin-bottom:1.6rem;}
+  .details h2 i, .place h2 i{color:var(--red); font-weight:400;}
+  .cards{display:flex; flex-direction:column; gap:1rem;}
+  .card{
+    background:var(--card); border:1px solid var(--hair); border-left:4px solid var(--gold);
+    border-radius:16px; padding:1.4rem 1.6rem;
+    box-shadow:0 6px 18px rgba(74,33,24,.06);
+  }
+  .label{
+    font-family:'Fraunces',serif; font-size:1.6rem; font-weight:900; font-style:italic;
+    color:var(--red); display:block; line-height:1.1;
+    padding-bottom:.6rem; margin-bottom:.8rem; border-bottom:1px dashed var(--hair);
+  }
+  .when{font-family:'Fraunces',serif; font-size:1.15rem; font-weight:700; color:var(--ink);}
+  .when em{color:var(--ink); font-style:normal;}
+  .time{
+    margin-top:.5rem; display:inline-block;
+    font-family:'IBM Plex Mono',monospace; font-size:.8rem; font-weight:600; letter-spacing:.06em;
+    color:var(--red); background:rgba(199,154,59,.15); border:1px solid rgba(199,154,59,.45);
+    padding:.3rem .7rem; border-radius:999px;
+  }
+  .addr{margin-top:.4rem; color:var(--muted); font-size:.95rem; line-height:1.5;}
+
+  /* 3. Map + end */
+  .map{border-radius:16px; overflow:hidden; border:1px solid var(--hair); background:var(--card); margin-bottom:1.4rem;}
+  .map iframe{width:100%; height:280px; border:0; display:block;}
+  .map-foot{padding:1.1rem 1.4rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;}
+  .map-foot p{font-size:.95rem; color:var(--muted);}
+  .map-foot b{display:block; font-family:'Fraunces',serif; color:var(--ink); font-size:1.05rem;}
+  .signoff{text-align:center; margin-top:2.4rem;}
+  .signoff p{color:var(--muted); margin-bottom:.6rem;}
+  .signoff h3{font-size:1.5rem; color:var(--red);}
+
   @media (max-width:540px){
-    .hero-bg-section{padding-top:4.2rem;}
-    .hero-inner-content h1{font-size:clamp(2.5rem,10vw,3.5rem);}
-    .map-info{flex-direction:column; align-items:flex-start;}
-    .map-info .btn{width:100%; justify-content:center;}
+    .map-foot .btn{width:100%;}
   }
-  
-/* ---------- STORY TIMELINE + SIDE MEMORY REEL ---------- */
-.story-layout{
-  --reel-w:190px;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) var(--reel-w);
-  gap:clamp(0.9rem, 4vw, 3rem);
-  align-items:stretch;          /* reel column = same height as the timeline */
-  max-width:900px;
-}
-.story-layout .timeline{ max-width:none; margin-bottom:0; }
-
-
-.reel-side{
-  display:flex; flex-direction:column; align-items:center; gap:0.5rem;
-  min-height:0;
-}
-.story-reel{
-  flex:1;                       /* fills the full timeline height */
-  width:100%;
-  min-height:0;
-  overflow:hidden;
-  position:relative;
-  border-radius:999px 999px 14px 14px;
-  border:2px solid var(--temple-gold);
-  background:var(--deep);
-  box-shadow:0 10px 26px rgba(74,33,24,0.22);
-}
-/* 4 copies of the strip stacked; moving up by one copy loops seamlessly */
-.reel-track{
-  position:absolute; top:0; left:0; width:100%;
-  display:flex; flex-direction:column;
-  animation:reelLoop 40s linear infinite;
-}
-.reel-track img{ width:100%; height:auto; display:block; }
-.story-reel:hover .reel-track{ animation-play-state: running; }
-@keyframes reelLoop{
-  from{ transform:translateY(0); }
-  to{ transform:translateY(-25%); }
-}
-.story-reel::before,
-.story-reel::after{
-  content:""; position:absolute; left:0; right:0; height:36px;
-  z-index:2; pointer-events:none;
-}
-.story-reel::before{ top:0; background:linear-gradient(to bottom, rgba(74,33,24,.35), transparent); }
-.story-reel::after{ bottom:0; background:linear-gradient(to top, rgba(74,33,24,.35), transparent); }
-.reel-caption{
-  font-family:'IBM Plex Mono',monospace;
-  font-size:0.6rem; letter-spacing:0.16em; text-transform:uppercase;
-  color:var(--temple-red); font-weight:600; text-align:center;
-}
-
-/* Phones: keep it on the side, just slimmer */
-@media (max-width:540px){
-  .story-layout{ --reel-w:88px; gap:0.9rem; }
-  .story-layout .timeline{ padding-left:1.9rem; }
-  .story-layout .beat::before{ left:-1.9rem; }
-  .story-layout .beat h3{ font-size:1.15rem; }
-  .story-layout .beat p{ font-size:0.9rem; }
-  .reel-caption{ font-size:0.5rem; letter-spacing:0.1em; }
-}
-@media (prefers-reduced-motion: reduce){
-  .reel-track{ animation:none; }
-}
-
-
-/* FINAL REEL FIX - keep this at the very end of <style> */
-.story-layout{ align-items:stretch !important; }
-.reel-side{
-  position:relative !important;
-  top:auto !important;
-  align-self:stretch !important;
-  height:auto !important;
-}
-.story-reel{
-  flex:1 1 auto !important;
-  height:auto !important;
-  min-height:300px !important;
-}
 </style>
 </head>
-<body>
+<body class="locked">
 
-<!-- INTRO SPLASH OVERLAY WITH TEMPLE PICTURE -->
-<div class="intro-overlay" id="introOverlay">
-  <div class="intro-content">
-    <h2>Aashritha &amp; Harish</h2>
-    <div class="intro-sub">✿ The Wedding Edition ✿</div>
-    <div class="intro-image-wrap">
-      <img src="temple-mandapam.png" alt="South Indian temple and wedding mandapam">
-    </div>
-    <button class="btn btn-rose hero-play" onclick="dismissIntro()">
-      <span>Open the Invitation</span> <span>▶</span>
-    </button>
-  </div>
+<!-- OPENING SCREEN -->
+<div class="intro" id="intro">
+  <h2>Aashritha &amp; Harish</h2>
+  <div class="intro-sub">✿ The Wedding ✿</div>
+  <div class="intro-img"><img src="temple-mandapam.png" alt="Temple and wedding mandapam"></div>
+  <button class="btn" onclick="openInvite()">Open the Invite ▶</button>
 </div>
 
-<nav>
-  <div class="nav-left">
-    <!-- Back button is now visible on home view as well to reopen the intro overlay -->
-    <button class="back-btn visible" id="backBtn" onclick="handleBackClick()" aria-label="Back to intro">←</button>
+<button class="mute" id="mute" onclick="toggleMute()" aria-label="Mute music">🔊</button>
+
+<!-- 1. HELLO -->
+<section class="hello">
+  <div class="wrap">
+    <h1>Aashritha<br><span class="amp">&amp;</span> Harish</h1>
+    <p class="bio">
+      Meet <b>Harish Ramasamy</b>, an architect by profession and a lovely boy by heart, who fell for (and with)
+      <b>Aashritha Venkataraman</b>, a data analyst who ran every model she had and still couldn't find a variable
+      big enough to explain his charm.
+    </p>
+    <p class="tagline">#HariKiAashiqui</p>
   </div>
-  <div class="nav-right">
-    <button class="icon-btn visible" id="muteBtn" onclick="toggleMute()" aria-label="Mute music">🔊</button>
+  <a class="scroll-cue" href="#details">Scroll<span>↓</span></a>
+</section>
+
+<!-- 2. DATE, TIME, VENUE -->
+<section class="details" id="details">
+  <div class="wrap">
+    <span class="eyebrow">Save the date</span>
+    <h2>And now, <i>the wedding.</i></h2>
+    <div class="cards">
+      <div class="card">
+        <span class="label">Reception</span>
+        <div class="when">Wednesday, <em>24 February 2027</em></div>
+        <div class="time">6:30 PM onwards</div>
+      </div>
+      <div class="card">
+        <span class="label">Muhurtham</span>
+        <div class="when">Thursday, <em>25 February 2027</em></div>
+        <div class="time">9:00 AM – 10:30 AM</div>
+      </div>
+      <div class="card">
+        <span class="label">Venue</span>
+        <div class="when">Swarna Sudarshan Wedding Hall</div>
+        <div class="addr">Gopal Nagar Main Road, Elumalai Salai St, Nanmangalam, Chennai, Tamil Nadu 600129</div>
+      </div>
+    </div>
   </div>
-</nav>
+  <a class="scroll-cue" href="#place">Scroll<span>↓</span></a>
+</section>
 
-<!-- <div class="ring-wrap" id="ringWrap">
-  <svg viewBox="0 0 60 60" width="58" height="58">
-    <circle class="ring-track" cx="30" cy="30" r="26"></circle>
-    <circle class="ring-fill" id="ringFill" cx="30" cy="30" r="26"></circle>
-  </svg>
-  <div class="ring-icon"><span>🛕</span><small>1 / 3</small></div>
-</div> -->
-
-<!-- MAIN HOME VIEW -->
-<div class="view active" id="view-home">
-  <section class="hero-bg-section" id="hero">
-    
-    <div class="hero-inner-content">
-      
-      <h1>Aashritha <br><span class="amp">&amp;</span> Harish</h1>
-      <p class="tagline">#HariKiAashiqui</p>
-      <p class="bio">
-        Meet <b>Harish Ramasamy</b>, an architect by profession, and a lovely boy by heart, who fell for (and with) <b>Aashritha Venkataraman</b>, a data analyst who ran every model she had and still couldn't find a variable big enough to explain his charm.
-      </p>
-  </section>
-
-  <!-- EPISODE PICKER SECTION -->
-  <section class="picker-section" id="picker-section">
-    <h2 class="picker-title">Pick an Episode to Begin</h2>
-    <div class="card-grid">
-      <div class="ep-card" onclick="openEpisode(1)">
-        <div class="ep-thumb">📖</div>
-        <div class="ep-info">
-          <span class="ep-num">Episode 1</span>
-          <div class="ep-title">Our Kutty Story</div>
-        </div>
-      </div>
-      <div class="ep-card" onclick="openEpisode(2)">
-        <div class="ep-thumb">💍</div>
-        <div class="ep-info">
-          <span class="ep-num">Episode 2</span>
-          <div class="ep-title">So, What Next?</div>
-        </div>
-      </div>
-      <div class="ep-card" onclick="openEpisode(3)">
-        <div class="ep-thumb">🪔</div>
-        <div class="ep-info">
-          <span class="ep-num">Episode 3</span>
-          <div class="ep-title">Find Your Way</div>
-        </div>
+<!-- 3. MAP + END -->
+<section class="place" id="place">
+  <div class="wrap">
+    <span class="eyebrow">Find your way</span>
+    <h2>See you <i>there.</i></h2>
+    <div class="map">
+      <iframe
+        src="https://www.google.com/maps?q=Swarna%20Sudarshan%20Wedding%20Hall%2C%20Gopal%20Nagar%20Main%20Road%2C%20Elumalai%20Salai%20St%2C%20Nanmangalam%2C%20Chennai%2C%20Tamil%20Nadu%20600129&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Map to the venue"></iframe>
+      <div class="map-foot">
+        <p><b>Swarna Sudarshan Wedding Hall</b>Nanmangalam, Chennai</p>
+        <a class="btn" href="https://maps.google.com/?q=Swarna+Sudarshan+Wedding+Hall+Chennai" target="_blank" rel="noopener">Get Directions</a>
       </div>
     </div>
-  </section>
-</div>
-
-<!-- EPISODE 1 VIEW -->
-<div class="view" id="view-ep1">
-  <div class="ep-tabbar">
-    <div class="ep-tab active" onclick="openEpisode(1)">E1 · Our Kutty Story</div>
-    <div class="ep-tab" onclick="openEpisode(2)">E2 · So What Next?</div>
-    <div class="ep-tab" onclick="openEpisode(3)">E3 . Join us ❤️</div>
+    <div class="signoff">
+      <p>We'd love to have you with us.</p>
+      <h3>Love, Aashritha &amp; Harish</h3>
+    </div>
   </div>
-  <section class="ep-body">
-    <div class="sec-head">
-      <span class="eyebrow">Episode 1</span>
-      <h2>Our <i>Kutty</i> Story</h2>
-      <p>It all started with one unexpected hello, and somehow, against every time zone, it never stopped.</p>
-    </div>
-    <div class="story-layout">
-      <div class="timeline">
-        <div class="beat">
-          <h3>Masters in Ireland</h3>
-          <p>Two strangers, packed a suitcase, moved across the world for a master's degree, and had absolutely no idea life was about to plot-twist.</p>
-        </div>
-        <div class="beat">
-          <h3>The Meet Cute</h3>
-          <p>An ordinary hello that had no business becoming this big a deal. Conversations that just wouldn't end.</p>
-        </div>
-        <div class="beat">
-          <h3>Infinite Dates</h3>
-          <p>Coffees that turned into lunches and dinners. We ran out of new places to go before we ran out of things to say.</p>
-        </div>
-        <div class="beat">
-          <h3>Long Distance</h3>
-          <p>Different cities, different time zones, same two people refusing to let a map decide how this ends.</p>
-        </div>
-        <div class="beat final">
-          <h3>And now...The Wedding</h3>
-          <p>and You're invited to this part ❤️</p>
-        </div>
-      </div>
-
-      <!-- SLIM MOVING REEL ON THE RIGHT -->
-      <aside class="reel-side">
-        <div class="story-reel">
-          <div class="reel-track">
-            <img src="photo-output.jpg" alt="A collection of Aashritha and Harish's memories together">
-            <img src="photo-output.jpg" alt="" aria-hidden="true">
-            <img src="photo-output.jpg" alt="" aria-hidden="true">
-            <img src="photo-output.jpg" alt="" aria-hidden="true">
-          </div>
-        </div>
-        <span class="reel-caption">Our frames ♥</span>
-      </aside>
-    </div>
-    <div class="ep-nav-next" onclick="openEpisode(2)">
-      <div class="next-label">Up Next<b>Episode 2 · So What Next? Marriage 💑</b></div>
-      <button class="btn btn-ghost">Next Episode →</button>
-    </div>
-  </section>
-</div>
-
-<!-- EPISODE 2 VIEW -->
-<div class="view" id="view-ep2">
-  <div class="ep-tabbar">
-    <div class="ep-tab" onclick="openEpisode(1)">E1 · Our Kutty Story</div>
-    <div class="ep-tab active" onclick="openEpisode(2)">E2 · So What Next?</div>
-    <div class="ep-tab" onclick="openEpisode(3)">E3 · Join us ❤️</div>
-  </div>
-  <section class="ep-body">
-    <div class="sec-head">
-      <span class="eyebrow">Episode 2</span>
-      <h2>So What Next? <i>Marriage. </i></h2>
-     
-    </div>
-
-    <!-- RESPONSIVE ALIGNED EVENT CARDS -->
-    <div class="events-container">
-      
-      <!-- RECEPTION CARD -->
-      <div class="event-card">
-        <span class="event-card-label">Reception</span>
-        <div class="event-flex-row">
-          <span style="font-size:1.2rem;">📅</span>
-          <div class="event-date-text">
-            Wednesday, <em>24 February 2027</em>
-          </div>
-        </div>
-        <span class="event-card-label" style="margin-top:0.8rem; margin-bottom:0.2rem;">Time</span>
-        <div class="event-time-val">6:30 PM onwards</div>
-      </div>
-
-      <!-- MUHURTHAM CARD -->
-      <div class="event-card">
-        <span class="event-card-label">Muhurtham</span>
-        <div class="event-flex-row">
-          <span style="font-size:1.2rem;">📅</span>
-          <div class="event-date-text">
-            Thursday, <em>25 February 2027</em>
-          </div>
-        </div>
-        <span class="event-card-label" style="margin-top:0.8rem; margin-bottom:0.2rem;">Time</span>
-        <div class="event-time-val">9:00 AM - 10:30 AM</div>
-      </div>
-
-      <!-- VENUE CARD -->
-      <div class="event-card">
-        <span class="event-card-label">Venue</span>
-        <div class="event-flex-row">
-          <span style="font-size:1.2rem;">📍</span>
-          <div class="event-date-text" style="font-size:1.15rem; font-style:normal; white-space:normal;">
-            Swarna Sudarshan Wedding Hall
-          </div>
-        </div>
-        <p style="font-size:0.95rem; color:var(--muted); line-height:1.5; padding-left:1.8rem;">
-          Gopal Nagar Main Road, Elumalai Salai St, Nanmangalam, Chennai, Tamil Nadu 600129
-        </p>
-      </div>
-
-    </div>
-
-    <div class="ep-nav-next" onclick="openEpisode(3)">
-      <div class="next-label">Up Next<b>Episode 3 · Find your way</b></div>
-      <button class="btn btn-ghost">Next Episode →</button>
-    </div>
-  </section>
-</div>
-
-<!-- EPISODE 3 VIEW -->
-<div class="view" id="view-ep3">
-  <div class="ep-tabbar">
-    <div class="ep-tab" onclick="openEpisode(1)">E1 · Our Kutty Story</div>
-    <div class="ep-tab" onclick="openEpisode(2)">E2 · So What Next?</div>
-    <div class="ep-tab active" onclick="openEpisode(3)">E3 · Join us ❤️</div>
-  </div>
-  <section class="ep-body">
-    <div class="sec-head">
-      <span class="eyebrow">Episode 3</span>
-      <h2>Get There. <i>Be There.</i></h2>
-      <p>Our story wouldn't be complete without the people we love. We'd be so happy to have you with us on our special day.</p>
-    </div>
-    <div class="map-card">
-      <div class="map-embed-wrap">
-        <iframe 
-          src="https://www.google.com/maps?q=Swarna%20Sudarshan%20Wedding%20Hall%2C%20Gopal%20Nagar%20Main%20Road%2C%20Elumalai%20Salai%20St%2C%20Nanmangalam%2C%20Chennai%2C%20Tamil%20Nadu%20600129&output=embed" 
-          allowfullscreen="" 
-          loading="lazy" 
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-      </div>
-      <div class="map-info">
-        <div class="map-addr"><b>Swarna Sudarshan Wedding Hall</b>Gopal Nagar Main Road, Elumalai Salai St, Nanmangalam, Chennai, Tamil Nadu 600129</div>
-        <a class="btn btn-primary" href="https://maps.google.com/?q=Swarna+Sudarshan+Wedding+Hall+Chennai" target="_blank" rel="noopener">Get Directions</a>
-      </div>
-    </div>
-    <div class="signoff">Love, Aashritha &amp; Harish  </div>
-    <div class="ep-nav-next" onclick="goHome()">
-      <div class="next-label">Watched It All<b>Back to the Beginning</b></div>
-      <button class="btn btn-ghost">🏠 Home</button>
-    </div>
-  </section>
-</div>
+</section>
 
 <audio id="bgm" loop preload="auto">
   <source src="Mangal_rang_long.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-  const muteBtn = document.getElementById('muteBtn');
-  const backBtn = document.getElementById('backBtn');
-  const ringWrap = document.getElementById('ringWrap');
   const bgm = document.getElementById('bgm');
-  const introOverlay = document.getElementById('introOverlay');
-  let currentView = 'home';
-  let muted = false;
+  const muteBtn = document.getElementById('mute');
 
-  // Safely starts audio ONLY if it isn't currently playing
-  function startMusicIfNeeded(){
-    if (!bgm.paused && bgm.currentTime > 0) {
-      return; // Audio is already playing; do not restart or override
-    }
+  function openInvite(){
     bgm.volume = 0.55;
-    const playPromise = bgm.play();
-    if (playPromise !== undefined) {
-      playPromise.catch((err) => {
-        console.error('Playback prevented or user interaction required:', err);
-      });
-    }
-  }
-
-  function dismissIntro(){
-    startMusicIfNeeded();
-    introOverlay.classList.add('hidden');
-  }
-
-  function showIntro(){
-    introOverlay.classList.remove('hidden');
-  }
-
-  function handleBackClick(){
-    if (currentView === 'home') {
-      showIntro();
-    } else {
-      goHome();
-    }
-  }
-
-  function showView(id){
-    currentView = id;
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    document.getElementById('view-' + id).classList.add('active');
-    
-    // Back button stays visible at all times
-    backBtn.classList.add('visible');
-    
-    if (ringWrap) {
-      ringWrap.classList.add('visible');
-    }
-    window.scrollTo(0, 0);
-    if (typeof updateRing === 'function') updateRing();
-  }
-
-  function openEpisode(n){
-    startMusicIfNeeded();
-    showView('ep' + n);
-  }
-
-  function goHome(){
-    showView('home');
+    bgm.play().catch(() => {});
+    document.getElementById('intro').classList.add('hidden');
+    document.body.classList.remove('locked');
   }
 
   function toggleMute(){
-    muted = !muted;
-    bgm.muted = muted;
-    muteBtn.textContent = muted ? '🔇' : '🔊';
+    bgm.muted = !bgm.muted;
+    muteBtn.textContent = bgm.muted ? '🔇' : '🔊';
   }
 </script>
 </body>
