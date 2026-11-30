@@ -191,7 +191,7 @@
   }
   .hero-inner-content h1 span.amp{ color:var(--temple-red); font-weight:400; font-style:italic; }
   .hero-inner-content .tagline{
-    font-family:'Fraunces',serif; font-style:italic; font-size:clamp(1.1rem,2vw,1.35rem);
+    font-family:'Fraunces',serif; font-style:italic; font-size:clamp(1.6rem,4vw,2.2rem);
     color:var(--temple-red); text-align:center; margin:1.6rem 0 0.4rem; line-height:1.3;
   }
   .hero-inner-content .bio{ font-size:0.98rem; line-height:1.55; color:#3a2e26; margin-bottom:1.2rem; }
@@ -379,14 +379,14 @@
 .event-time-val {
   display: inline-block;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.8rem;
+  font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--temple-red);
-  background: rgba(199, 154, 59, 0.15);
+  /* background: rgba(199, 154, 59, 0.15);
   border: 1px solid rgba(199, 154, 59, 0.45);
   padding: 0.3rem 0.7rem;
-  border-radius: 999px;
+  border-radius: 999px; */
 }
 
   /* ---------- EPISODE 3: EMBEDDED MAP + THANKS ---------- */
@@ -512,6 +512,10 @@
   height:auto !important;
   min-height:300px !important;
 }
+
+  /* typing animation for the hashtag */
+  .type-caret{display:inline-block; width:2px; height:1em; background:currentColor; margin-left:2px; vertical-align:-0.12em; animation:caretBlink .8s step-end infinite;}
+  @keyframes caretBlink{50%{opacity:0;}}
 </style>
 </head>
 <body>
@@ -558,7 +562,7 @@
       <p class="bio">
         Meet <b>Harish Ramasamy</b>, an architect by profession, and a lovely boy by heart, who fell for (and with) <b>Aashritha Venkataraman</b>, a data analyst who ran every model she had and still couldn't find a variable big enough to explain his charm.
       </p>
-      <p class="tagline">#HariKiAashiqui</p>
+      <p class="tagline" id="tagline" data-text="#HariKiAashiqui">&nbsp;</p>
     </div>
   </section>
 
@@ -669,24 +673,22 @@
       <div class="event-card">
         <span class="event-card-label">Reception</span>
         <div class="event-flex-row">
-          <span style="font-size:1.2rem;">📅</span>
           <div class="event-date-text">
             Wednesday, <em>24 February 2027</em>
           </div>
         </div>
-        <div class="event-time-val">🕡 6:30 PM onwards</div>
+        <div class="event-time-val">6:30 PM onwards</div>
       </div>
 
       <!-- MUHURTHAM CARD -->
       <div class="event-card">
         <span class="event-card-label">Muhurtham</span>
         <div class="event-flex-row">
-          <span style="font-size:1.2rem;">📅</span>
           <div class="event-date-text">
             Thursday, <em>25 February 2027</em>
           </div>
         </div>
-        <div class="event-time-val">🕘 9:00 AM – 10:30 AM</div>
+        <div class="event-time-val">9:00 AM – 10:30 AM</div>
       </div>
 
       <!-- VENUE CARD -->
@@ -777,6 +779,7 @@
   function dismissIntro(){
     startMusicIfNeeded();
     introOverlay.classList.add('hidden');
+    typeTagline();
   }
 
   function showIntro(){
@@ -819,6 +822,26 @@
     muted = !muted;
     bgm.muted = muted;
     muteBtn.textContent = muted ? '🔇' : '🔊';
+  }
+
+  // Types out the hashtag once, the first time the invite is opened
+  let tagTyped = false;
+  function typeTagline(){
+    if (tagTyped) return;
+    tagTyped = true;
+    const el = document.getElementById('tagline');
+    const text = el.dataset.text;
+    el.textContent = '';
+    const out = document.createElement('span');
+    const caret = document.createElement('span');
+    caret.className = 'type-caret';
+    el.append(out, caret);
+    let i = 0;
+    setTimeout(function step(){
+      out.textContent = text.slice(0, ++i);
+      if (i < text.length) setTimeout(step, 90);
+      else setTimeout(() => caret.remove(), 1200);
+    }, 700);
   }
 </script>
 </body>
